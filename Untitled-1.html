@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyselylomake</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <main class="sivu">
+        <h1 id="otsikko">Kyselylomake</h1>
+        <p id="kuvaus">Täytä alla oleva kyselylomake ja paina lähetä.</p>
+
+        <form id="kyselylomake" onsubmit="return tarkista()">
+            
+            <!-- Nimi -->
+            <section class="kentta">
+                <label id="nimisyotto" for="nimi">Nimi</label>
+                <input id="nimi" name="nimi" type="text" required minlength="2">
+                <p class="ohje">Kirjoita etu- ja sukunimesi (vähintään 2 merkkiä)</p>
+            </section>
+
+            <!-- Sähköposti -->
+            <section class="kentta">
+                <label id="emailsyotto" for="email">Sähköposti</label>
+                <input id="email" name="email" type="email" required>
+                <p class="ohje">Kirjoita toimiva sähköpostiosoite (esim. nimi@esimerkki.fi)</p>
+            </section>
+
+            <!-- Ikä -->
+            <section class="kentta">
+                <label id="ikasyotot" for="ika">Ikä</label>
+                <input id="ika" name="ika" type="number" min="1" max="120" required>
+                <p class="ohje">Syötä ikäsi numeroina</p>
+            </section>
+
+            <!-- Pudotusvalikko -->
+            <section class="kentta">
+                <label for="pudotus">Valitse aihe</label>
+                <select id="pudotus" name="pudotus">
+                    <option value="vaihtoehto1">Vaihtoehto 1</option>
+                    <option value="vaihtoehto2">Vaihtoehto 2</option>
+                    <option value="vaihtoehto3">Vaihtoehto 3</option>
+                </select>
+                <p class="ohje">Valitse listasta sopivin vaihtoehto</p>
+            </section>
+
+            <!-- Radionapit -->
+            <fieldset class="ryhma valintaryhma">
+                <legend>Valitse yksi vaihtoehto</legend>
+                <label class="valinta">
+                    <input type="radio" name="radiovalinta" value="kylla" required> Kyllä
+                </label>
+                <label class="valinta">
+                    <input type="radio" name="radiovalinta" value="ei"> Ei
+                </label>
+            </fieldset>
+
+            <!-- Valintaruudut -->
+            <fieldset class="ryhma valintaryhma">
+                <legend>Valitse sopivat vaihtoehdot</legend>
+                <label class="valinta">
+                    <input type="checkbox" name="ruutuvalinta" value="asia1"> Asia 1
+                </label>
+                <label class="valinta">
+                    <input type="checkbox" name="ruutuvalinta" value="asia2"> Asia 2
+                </label>
+            </fieldset>
+
+            <!-- Kommenttikenttä -->
+            <section class="kentta">
+                <label for="kommentti">Lisätiedot / Kommentti</label>
+                <textarea id="kommentti" name="kommentti" rows="4"></textarea>
+                <p class="ohje">Vapaa palaute tai lisätiedot</p>
+            </section>
+
+            <button id="laheta" type="submit">Lähetä</button>
+        </form>
+
+        <p id="viesti"></p>
+    </main>
+
+</body>
+</html>
