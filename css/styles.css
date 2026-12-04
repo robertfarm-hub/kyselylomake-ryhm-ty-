@@ -1,0 +1,62 @@
+:root {
+    --tausta: #113B51;
+    --lomake: #FFE8AA;
+    --teksti: #032436;
+    --teksti-vaalea: #FFE8AA;
+    --ohje: #28546C;
+    --nappi: #804F15;
+    --nappi-hover: #552E00;
+}
+
+body {
+    background-color: var(--tausta);
+    color: var(--teksti);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.sivu {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+#otsikko,
+#kuvaus {
+    color: var(--teksti-vaalea);
+    text-align: center;
+}
+
+#kyselylomake {
+    background-color: var(--lomake);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.kentta {
+    margin-bottom: 1.5rem;
+}
+
+.kentta label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+
+.kentta input,
+.kentta select,
+.kentta textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem;
+    border: 2px solid var(--ohje);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.ohje {
+    color: var(--ohje);
+    font-size: 0.9rem;
+    margin: 0.3rem 0 0;
+}
