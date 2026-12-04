@@ -1,60 +1,41 @@
 # Kyselylomake – ryhmätyö
 
 ## Aihe
-(päätetään yhdessä – vaikuttaa pudotusvalikon, radionappien ja valintaruutujen vaihtoehtoihin)
+Päätetään yhdessä.
 
-## Roolit
-- Iiris: HTML (index.html)
-- Roope: CSS (css/styles.css)
-- Bohdan: JavaScript (js/script.js)
-
-Jokainen muokkaa vain omaa tiedostoaan.
-
-## Tiedostorakenne
-```
-index.html
-css/styles.css
-js/script.js
-```
-
-## Id:t (käyttäjätarinoista, kirjoitetaan täsmälleen näin)
-otsikko, kuvaus, kyselylomake, nimi, email, ika,
-nimisyotto, emailsyotto, ikasyotot, pudotus, laheta
-
-Lisäksi:
-- viesti = tyhjä `<p id="viesti"></p>` lomakkeen alla. Iiris tekee, Bohdanin JS kirjoittaa siihen viestin lähetyksen jälkeen.
-
-## Classit
-| Class | Mihin | Esimerkki |
+## Työnjako
+| Tekijä | Osa-alue | Tiedosto |
 |---|---|---|
-| kentta | div, jonka sisällä on yhden kentän label, input ja ohje | nimi-, sähköposti- ja ikäkenttä, pudotusvalikko, kommenttikenttä |
-| ohje | kentän ohjeteksti | `<p class="ohje">Vähintään 2 merkkiä</p>` |
-| valintaryhma | fieldset radionapeille ja valintaruuduille | radioryhmä, valintaruuturyhmä |
+| Iiris | HTML | index.html |
+| Roope | CSS | css/styles.css |
+| Bohdan | JavaScript | js/script.js |
 
-## Kentän rakenne (malli)
-```html
-<div class="kentta">
-  <label id="nimisyotto" for="nimi">Nimi</label>
-  <input id="nimi" name="nimi" type="text" required minlength="2">
-  <p class="ohje">Kirjoita etu- ja sukunimesi</p>
-</div>
-```
+Kukin muokkaa vain omaa tiedostoaan.
+**Älkää lisätkö tai muuttako luokkia tai id:itä kertomatta muille.**
 
-## HTML:n ja JS:n kytkentä (Iiris + Bohdan)
-Nämä rivit Iiriksen HTML:ään:
-```html
-<meta charset="UTF-8">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/script.js" defer></script>
+## Luokkakartta
+| Luokka / id | Elementti | Mitä sisällä |
+|---|---|---|
+| `sivu` | main | koko sivu: otsikko, kuvaus, lomake, viesti |
+| `#otsikko` | h1 | – |
+| `#kuvaus` | p | – |
+| `#kyselylomake` | form | kentät, ryhmät ja lähetysnappi |
+| `kentta` | div | yksi label + input / select / textarea + `ohje` |
+| `ohje` | p | kentän ohjeteksti, kentän alla |
+| `ryhma` | fieldset | legend + useampi `valinta` |
+| `valinta` | label | yksi radio tai checkbox + teksti |
+| `#laheta` | button | – |
+| `#viesti` | p | tyhjä, JS kirjoittaa tähän palautteen |
 
-<form id="kyselylomake" onsubmit="return tarkista()">
-```
-Bohdan tekee js/script.js-tiedostoon funktion nimeltä `tarkista`.
-Se palauttaa `false`, jos sähköposti on väärin (lomake ei lähde).
-Opettajan alert-tekstin ääkköset ovat rikki – kirjoita teksti uudelleen.
+Kenttien id:t käyttäjätarinoiden mukaan: input `#nimi`, `#email`, `#ika`, select `#pudotus`, labelit `#nimisyotto`, `#emailsyotto`, `#ikasyotot`.
 
-## Git-säännöt
-1. Ennen kuin aloitat: Pull
-2. Kun saat pienen osan valmiiksi: Commit + Push
-3. Jos Push hylätään: Pull, sitten Push uudelleen (normaalia, ei virhe)
-4. Älä muokkaa toisen tiedostoa – kysy ryhmässä
+## Valitsimet, joihin CSS voi luottaa
+`.sivu`, `#otsikko`, `#kuvaus`, `#kyselylomake`,
+`.kentta label`, `.kentta input`, `.kentta select`, `.kentta textarea`, `.ohje`,
+`.ryhma legend`, `.valinta input`, `#laheta`, `#laheta:hover`, `#viesti`
+
+## HTML–JS-kytkentä
+- CSS: `<link rel="stylesheet" href="css/styles.css">`
+- JS: `<script src="js/script.js" defer></script>`
+- Lomake: `<form id="kyselylomake" onsubmit="return tarkista()">`
+- `tarkista()` palauttaa `false`, jos sähköposti on virheellinen.
